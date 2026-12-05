@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,6 +6,9 @@
     <title>Solidariza Fafic</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="img/logo2.png">
+
+    <!-- Leaflet (mapa interativo) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -15,6 +17,9 @@
             <a href="#inicio">Sobre Nós</a>
             <a href="#Feedback">Feedback</a>
             <a href="#Adote">Adoções</a>
+            <a href="#doacao">Doação</a>
+            <a href="#voluntario">Voluntário</a>
+            <a href="#mapa">Mapa</a>
             <a href="#contatos">Contatos</a>
         </nav>
     </header>
@@ -42,11 +47,11 @@
         </div>
     </section>
 
-    <section class="Feedback">
+    <section class="Feedback" id="Feedback">
                 <header class="conteudo-sec2">
                     <h1>Mostrando um pouco do nosso trabalho</h1>
                 </header>
-                
+
                 <div class="img-ajuda">
                     <div >
                         <img src="img/image.jpg" alt="sec2">
@@ -70,16 +75,16 @@
 
     </section>
 
-    <section class="adote">
+    <section class="adote" id="Adote">
         <div class="texto-adote">
             <h1>
-                Te ajudando a 
+                Te ajudando a
                 escolher o novo membro
                 da sua familia
             </h1>
 
             <p>
-                Estamos em uma missão para encontrar um <br> 
+                Estamos em uma missão para encontrar um <br>
                 lar amoroso para cada cachorro. Explore <br>
                 nossos recursos de adoção, parcerias e <br>
                   formas de ajudar.
@@ -100,11 +105,9 @@
                 <h3>PORTE MEDIO</h3>
                 <h3>MACHO</h3>
             </div>
-            
-            <p>Um caramelo um pouco timido, mas muito <br> 
-                Bonzinho, docil e extremamente carinhoso</p>
 
-            
+            <p>Um caramelo um pouco timido, mas muito <br>
+                Bonzinho, docil e extremamente carinhoso</p>
 
         </div>
         <div class="pretinha">
@@ -116,14 +119,12 @@
                 <h3>PEQUENA</h3>
                 <h3>FEMEA</h3>
             </div>
-            
-            <p>Uma cadela extrovertida, mas muito <br> 
+
+            <p>Uma cadela extrovertida, mas muito <br>
                 calma, docil e companheira</p>
 
-            
-
         </div>
-        
+
         <div class="teodoro">
             <img src="img/teodora.webp" alt="">
 
@@ -133,19 +134,118 @@
                 <h3>PORTE MEDIO</h3>
                 <h3>MACHO</h3>
             </div>
-            
-            <p>Um caramelo muito timido no momento, mas um <br> 
-            pouco bravo ,pois foi muito maltratado na rua</p>
 
-            
+            <p>Um caramelo muito timido no momento, mas um <br>
+            pouco bravo ,pois foi muito maltratado na rua</p>
 
         </div>
 
-
-
     </section>
 
-    <section class="denuncias">
+    <!-- ============ NOVO: DOAÇÃO (AwesomeAPI) ============ -->
+    <section class="doacao" id="doacao">
+        <div class="caixa">
+            <h2>Quanto a ONG arrecadaria?</h2>
+            <p class="sub">Digite um valor em reais e veja a conversão em moeda internacional.</p>
+
+            <form id="form-doacao" novalidate>
+                <label for="valor-doacao">Valor da doação (R$)</label>
+                <input type="number" id="valor-doacao" min="1" step="0.01" placeholder="Ex: 50" required>
+
+                <label for="moeda">Converter para</label>
+                <select id="moeda">
+                    <option value="USD">Dólar (USD)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                </select>
+
+                <button type="submit">Calcular</button>
+            </form>
+
+            <p id="erro-doacao" class="msg-erro" hidden></p>
+
+            <div id="resultado-doacao" class="resultado" hidden>
+                <p id="res-conversao"></p>
+                <small id="res-cotacao"></small>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ NOVO: VOLUNTÁRIO (ViaCEP) ============ -->
+    <section class="voluntario" id="voluntario">
+        <div class="caixa">
+            <h2>Seja um Voluntário</h2>
+            <p class="sub">Preencha os dados abaixo. O endereço é preenchido automaticamente pelo CEP.</p>
+
+            <form id="form-voluntario" novalidate>
+
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name">
+                    <span class="erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="voce@email.com" autocomplete="email">
+                    <span class="erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha (mínimo 8 caracteres)</label>
+                    <input type="password" id="senha" name="senha" placeholder="********" autocomplete="new-password">
+                    <span class="erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="cep">CEP</label>
+                    <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code">
+                    <span class="erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="rua">Rua</label>
+                    <input type="text" id="rua" name="rua" readonly>
+                </div>
+
+                <div class="linha">
+                    <div class="campo">
+                        <label for="numero">Número</label>
+                        <input type="text" id="numero" name="numero" placeholder="Nº">
+                        <span class="erro"></span>
+                    </div>
+                    <div class="campo">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" name="bairro" readonly>
+                    </div>
+                </div>
+
+                <div class="linha">
+                    <div class="campo">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade" readonly>
+                    </div>
+                    <div class="campo pequeno">
+                        <label for="uf">UF</label>
+                        <input type="text" id="uf" name="uf" readonly>
+                    </div>
+                </div>
+
+                <button type="submit">Quero ser voluntário</button>
+                <p id="msg-voluntario" class="msg-sucesso" hidden></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============ NOVO: MAPA (Leaflet) ============ -->
+    <section class="mapa-sec" id="mapa">
+        <div class="caixa larga">
+            <h2>Onde estamos</h2>
+            <p class="sub">Clique no marcador para ver mais informações.</p>
+            <div id="mapa-ong"></div>
+        </div>
+    </section>
+
+    <section class="denuncias" id="contatos">
 
         <div class="Contatoss">
 
@@ -156,14 +256,9 @@
                 </h1>
             </header>
 
-
-
-
             <div class="imagem-adocao">
 
                 <img src="img/R.png" alt="">
-
-                
 
             </div>
 
@@ -180,14 +275,15 @@
 
         </div>
 
-
-
-
     </section>
 
     <footer>
         <p>&copy; 2026 - Solidariza Fafic</p>
         <P>Desenvolvido por Miguel Rodrigues</P>
     </footer>
+
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
